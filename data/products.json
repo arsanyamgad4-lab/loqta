@@ -1,0 +1,413 @@
+{
+  "site": {
+    "name": {
+      "ar": "لقطة",
+      "en": "Loqta"
+    },
+    "tagline": {
+      "ar": "أدوات المطبخ وتنظيم البيت، مختارة واحدة واحدة.",
+      "en": "Kitchen tools and home organisation, picked one by one."
+    },
+    "disclosure": {
+      "ar": "اللينكات هنا فيها كود أفلييت، وبناخد عمولة من المشتريات المؤهلة من غير ما يزيد عليك حاجة.",
+      "en": "Links here carry an affiliate code. We earn a commission on qualifying purchases at no extra cost to you."
+    },
+    "note": {
+      "ar": "السعر المعروض تقديري وقت آخر تحديث، والسعر النهائي والتوفر بيظهروا على صفحة المتجر.",
+      "en": "Prices shown are indicative at the last update. The final price and availability appear on the retailer's page."
+    },
+    "contact": {
+      "whatsapp": "201002946346",
+      "email": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "kitchen-tools",
+      "name": {
+        "ar": "أدوات المطبخ",
+        "en": "Kitchen tools"
+      }
+    },
+    {
+      "id": "kitchen-storage",
+      "name": {
+        "ar": "تنظيم المطبخ",
+        "en": "Kitchen storage"
+      }
+    },
+    {
+      "id": "home-storage",
+      "name": {
+        "ar": "تنظيم البيت",
+        "en": "Home storage"
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "jar-wood-lid",
+      "name": {
+        "ar": "برطمان زجاج بغطا خشب ٢٠٠ مل",
+        "en": "Clear glass jar with wooden lid, 200 ml"
+      },
+      "category": "kitchen-storage",
+      "price": 85,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "برطمان زجاج صغير بغطا خشب، للشاي أو البن أو البهارات.",
+        "en": "A small glass jar with a wooden lid, for tea, coffee or spices."
+      },
+      "image": "assets/img/jar-wood-lid.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-feelopie-clear-glass-jar-with-woodenteasugarcoffeespices200mlset-of-1-135280382.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "dagaf-glass-3",
+      "name": {
+        "ar": "٣ برطمانات زجاج بأغطية خشب",
+        "en": "Three glass jars with wooden lids"
+      },
+      "category": "kitchen-storage",
+      "price": 594.15,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "تلات برطمانات زجاج بأغطية خشب، للحبوب والبقوليات.",
+        "en": "Three glass jars with wooden lids, for grains and pulses."
+      },
+      "image": "assets/img/dagaf-glass-3.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-a-set-of-three-clear-glass-food-storage-containers-from-dagaffood-safe-and-featuring-spherical-cork-lids-suitable-for-storing-coffee-spices-sugar-and-biscuits.-134487092.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "casserole-glass-3",
+      "name": {
+        "ar": "طقم علب زجاج حراري، ٣ قطع",
+        "en": "Thermal glass container set, 3 pieces"
+      },
+      "category": "kitchen-storage",
+      "price": 445,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "تلات علب زجاج حراري بأغطية، للاكل الجاهز.",
+        "en": "Three thermal glass containers with lids, for meal prep."
+      },
+      "image": "assets/img/casserole-glass-3.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-rectangular-casserole-container-set-3-pieces-of-thermal-glass-134240464.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "glass-bamboo-lids-3",
+      "name": {
+        "ar": "٣ علب زجاج بغطا خشب",
+        "en": "Glass food containers with bamboo lids, 3 pieces"
+      },
+      "category": "kitchen-storage",
+      "price": 401.2,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "علب زجاج بأغطية خشب محكمة، من غير تسريب.",
+        "en": "Glass containers with airtight bamboo lids that do not leak."
+      },
+      "image": "assets/img/glass-bamboo-lids-3.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-glass-food-storage-containers-set-with-bamboo-lids-3-pieces-airtight-leakproof-heat-resistant-glass-food-storage-containers-for-lunch-meal-storage-office-school-gym-travel-freezer-oven-safe-134807387.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "glass-round-3",
+      "name": {
+        "ar": "٣ علب زجاج مدورة بأغطية",
+        "en": "Round glass food containers, 3 pieces"
+      },
+      "category": "kitchen-storage",
+      "price": 400.5,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "علب زجاج مدورة، تنفع في الفرن والمايكروويف.",
+        "en": "Round glass containers, fine in the oven and the microwave."
+      },
+      "image": "assets/img/glass-round-3.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-3-piece-round-heat-resistant-glass-food-storage-containers-with-airtight-plastic-lids-oven-microwave-refrigerator-dishwasher-safe-121416-cm-4006501000-ml-135041612.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "measuring-cups",
+      "name": {
+        "ar": "طقم كوبات معايرة",
+        "en": "Measuring cups set"
+      },
+      "category": "kitchen-tools",
+      "price": 119.99,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "طقم كوبات معايرة بمقاسات مختلفة.",
+        "en": "A set of measuring cups in different sizes."
+      },
+      "image": "assets/img/measuring-cups.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-measuring-spoon-cup-set-8-pcs-color-may-vary-51150376.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "fruit-basket",
+      "name": {
+        "ar": "سلة فاكهة معدنية بقاعدة خشب",
+        "en": "Square metal fruit basket with wooden base"
+      },
+      "category": "home-storage",
+      "price": 238.12,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "سلة شبكة معدنية بقاعدة خشب للفاكهة.",
+        "en": "A metal wire basket on a wooden base, for fruit."
+      },
+      "image": "assets/img/fruit-basket.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/square-elegant-modern-metal-fruit-basket-with-wooden-base-square-black-wire-bowl-countertop-organizer-breathable-storage-for-fruits-vegetables-bread-134996099.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "drawer-drainer",
+      "name": {
+        "ar": "منظّم درج الملاعق والشوك، قطعتين",
+        "en": "Drainer and drawer organiser for spoons and forks, 2 pieces"
+      },
+      "category": "home-storage",
+      "price": 120,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "قطعتين لتنظيم درج الملاعق والشوك.",
+        "en": "Two pieces to organise the cutlery drawer."
+      },
+      "image": "assets/img/drawer-drainer.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-drainer-and-small-organizer-for-spoon-and-fork-drawer-2-pieces-48403353.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "board-bamboo-handle",
+      "name": {
+        "ar": "لوح تقطيع بامبو بمقبض",
+        "en": "Bamboo cutting board with a metal handle"
+      },
+      "category": "kitchen-tools",
+      "price": 199,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "لوح بامبو بمقبض معدني، يتعلق ويتخزن بسهولة.",
+        "en": "A bamboo board with a metal handle, easy to hang and store."
+      },
+      "image": "assets/img/board-bamboo-handle.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-cutting-board-for-vegetables-multipurpose-for-kitchen-with-metal-handle-bamboo-cutting-board-134522240.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "board-bamboo",
+      "name": {
+        "ar": "لوح تقطيع بامبو",
+        "en": "Bamboo cutting board with handle"
+      },
+      "category": "kitchen-tools",
+      "price": 129,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "لوح بامبو بمقبض.",
+        "en": "A bamboo board with a handle."
+      },
+      "image": "assets/img/board-bamboo.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/bamboo-oak-pine-cutting-board-with-handle-generic-mpg3968569.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "rice-colander",
+      "name": {
+        "ar": "مصفاة أرز ستانلس",
+        "en": "Stainless steel rice washing bowl and colander"
+      },
+      "category": "kitchen-tools",
+      "price": 104,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "مصفاة ستانلس لغسل الأرز وتصفيته.",
+        "en": "A stainless bowl for washing and draining rice."
+      },
+      "image": "assets/img/rice-colander.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-doitool-japanese-rice-washing-bowl-stainless-steel-colander-bowl-kitchen-strainer-washer-drainer-basket-basin-for-vegetable-fruits-pasta-salad-mixing-food-prep-22.5cm-silver-135118531.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "rice-colander-2",
+      "name": {
+        "ar": "مصفاة أرز ستانلس بمقبض",
+        "en": "Stainless steel colander bowl"
+      },
+      "category": "kitchen-tools",
+      "price": 109,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "مصفاة ستانلس بمقبض، للغسيل والتصفية.",
+        "en": "A stainless colander bowl with a handle, for washing and draining."
+      },
+      "image": "assets/img/rice-colander-2.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-doitool-japanese-rice-washing-bowl-stainless-steel-colander-bowl-kitchen-strainer-washer-drainer-basket-basin-for-vegetable-fruits-pasta-salad-mixing-food-prep-25.5cm-silver-135116596.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "strainer-set-3",
+      "name": {
+        "ar": "طقم مصافي ستانلس، ٣ قطع",
+        "en": "Stainless steel round strainer set, 3 pieces"
+      },
+      "category": "kitchen-tools",
+      "price": 378,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "تلات مصافي ستانلس بمقاسات مختلفة.",
+        "en": "Three stainless strainers in different sizes."
+      },
+      "image": "assets/img/strainer-set-3.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-qasem-stainless-steel-round-strainer-set-3-pieces-28-x-30-x-32-cm-134765857.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    },
+    {
+      "id": "tongs-silicone",
+      "name": {
+        "ar": "كلابش سيليكون بمقبض ستانلس",
+        "en": "Silicone kitchen tongs with a stainless handle"
+      },
+      "category": "kitchen-tools",
+      "price": 49,
+      "currency": "EGP",
+      "blurb": {
+        "ar": "كلابش سيليكون بمقبض ستانلس، للشوي والسلطة.",
+        "en": "Silicone tongs with a stainless handle, for grilling and salad."
+      },
+      "image": "assets/img/tongs-silicone.jpg",
+      "retailer": {
+        "ar": "",
+        "en": ""
+      },
+      "link": "https://www.jumia.com.eg/generic-silicone-kitchen-cooking-serving-salad-bbq-tongs-stainless-steel-handle-tool-135300371.html",
+      "badge": {
+        "ar": "",
+        "en": ""
+      },
+      "hidden": false,
+      "demo": false
+    }
+  ]
+}
