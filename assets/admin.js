@@ -248,8 +248,8 @@ function saveSettings() {
 
 function loadSettings() {
   const cfg = JSON.parse(localStorage.getItem(LS.gh) || '{}');
-  $('s-owner').value = cfg.owner || '';
-  $('s-repo').value = cfg.repo || '';
+  $('s-owner').value = cfg.owner || 'arsanyamgad4-lab';
+  $('s-repo').value = cfg.repo || 'loqta';
   $('s-branch').value = cfg.branch || 'main';
   $('s-path').value = cfg.path || 'data/products.json';
   $('s-token').value = cfg.token || '';
