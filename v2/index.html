@@ -154,14 +154,16 @@ const T = {
  ar:{sub:'أدوات المطبخ والتنظيم',cart:'السلة',home:'الرئيسية',products:'المنتجات',add:'أضف للسلة',addShort:'أضف',buy:'اطلب الآن',price:'السعر',qty:'الكمية',order:'إتمام الطلب',checkout:'متابعة الطلب',empty:'السلة فاضية',browse:'اتفرج على المنتجات',subtotal:'الإجمالي الفرعي',ship:'الشحن',total:'الإجمالي',gov:'المحافظة',pickGov:'اختار المحافظة',name:'الاسم',mob:'الموبايل',addr:'العنوان بالتفصيل',addrPh:'المدينة، الشارع، رقم العمارة، الدور',notes:'ملاحظات (اختياري)',send:'أرسل الطلب',sending:'بنسجل الطلب...',need:'اكتب الاسم والموبايل والعنوان والمحافظة الأول.',net:'مش قادرين نسجل الطلب دلوقتي. جرّب تاني أو ابعتلنا على واتساب.',doneT:'تم تسجيل طلبك',doneN:'هنكلمك على الرقم ده لتأكيد الطلب قبل الشحن. الدفع عند الاستلام.',ref:'رقم الطلب',wa:'كمّل على واتساب',cont:'كمّل تسوق',delivery:'التوصيل',ret:'الاستبدال والاسترجاع',retTxt:'لو المنتج وصل بايظ أو مش زي الوصف، كلّمنا خلال ٢٤ ساعة من الاستلام.',cod:'الدفع عند الاستلام',all:'الكل',remove:'شيل',heroT:'أدوات المطبخ والتنظيم، بأسعار واضحة',heroP:'منتجات مختارة للمطبخ والبيت. توصيل لكل محافظات مصر، والدفع عند الاستلام.',perItem:'سعر القطعة',cur:'ج.م',foot:'لقطة — متجر أدوات المطبخ والتنظيم'},
  en:{sub:'Kitchen & organisation',cart:'Basket',home:'Home',products:'Products',add:'Add to basket',addShort:'Add',buy:'Order now',price:'Price',qty:'Quantity',order:'Checkout',checkout:'Continue',empty:'Your basket is empty',browse:'Browse products',subtotal:'Subtotal',ship:'Delivery',total:'Total',gov:'Governorate',pickGov:'Choose governorate',name:'Name',mob:'Mobile',addr:'Full address',addrPh:'City, street, building, floor',notes:'Notes (optional)',send:'Send order',sending:'Recording your order...',need:'Please fill name, mobile, address and governorate.',net:'We could not record the order right now. Try again or message us on WhatsApp.',doneT:'Order recorded',doneN:'We will call you on this number to confirm before shipping. Cash on delivery.',ref:'Order no.',wa:'Continue on WhatsApp',cont:'Keep shopping',delivery:'Delivery',ret:'Returns',retTxt:'If the product arrives damaged or not as described, contact us within 24 hours of delivery.',cod:'Cash on delivery',all:'All',remove:'Remove',heroT:'Kitchen and organisation, at clear prices',heroP:'Selected pieces for the kitchen and the home. Delivered across Egypt, cash on delivery.',perItem:'Each',cur:'EGP',foot:'Loqta - kitchen and organisation store'}
 };
-let lang='ar', cart=JSON.parse(localStorage.getItem('loqta-cart')||'null')||null, lastRef='', doneTotal=0, gov=JSON.parse(localStorage.getItem('loqta-gov')||'null')||'';
+let storedCart=JSON.parse(localStorage.getItem('loqta-cart')||'null')||null;
+if(storedCart&&storedCart.qty&&!storedCart.q) storedCart.q=storedCart.qty;
+let lang='ar', cart=storedCart, lastRef='', doneTotal=0, gov=JSON.parse(localStorage.getItem('loqta-gov')||'null')||'';
 const $=id=>document.getElementById(id);
 const L=(a,b)=>lang==='ar'?a:b;
 const money=v=>v.toLocaleString('en-US')+' '+(lang==='ar'?'ج.م':'EGP');
 const item=id=>D.items.find(x=>x.id===id);
 const govOf=e=>D.govs.find(g=>g.en===e);
 function saveCart(){localStorage.setItem('loqta-cart',JSON.stringify(cart))}
-function cartQty(){return cart?cart.qty:0}
+function cartQty(){return cart&&cart.q?cart.q:0}
 function paintBadge(){$('cartCount').textContent=cartQty()}
 function setLang(l){
   lang=l; document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
@@ -259,7 +261,17 @@ function viewCart(){
 }
 function cartStep(d){ if(!cart)return; cart.q=Math.max(1,Math.min(10,cart.q+d)); saveCart(); viewCart(); paintBadge() }
 function clearCart(){ cart=null; saveCart(); paintBadge(); viewCart() }
-function setGov(v){ gov=v; localStorage.setItem('loqta-gov',JSON.stringify(v)); viewCart() }
+function setGov(v,rerender){ gov=v; localStorage.setItem('loqta-gov',JSON.stringify(v));
+  if(rerender===false){ refreshTotals(); return; }
+  if((location.hash||'').indexOf('#/checkout')===0) route(); else viewCart();
+}
+function refreshTotals(){
+  const p=cart?item(cart.id):null; if(!p) return; const g=govOf(gov);
+  const sub=p.price*cart.q, ship=g?g.ship:0;
+  const set=(id,v)=>{const el=$(id); if(el) el.textContent=v};
+  set('coSub',money(sub)); set('coShip',g?money(ship):'—'); set('coTotal',g?money(sub+ship):money(sub));
+  const gl=$('coGovLbl'); if(gl) gl.textContent=(T[lang].ship+(g?' · '+g[lang]:''));
+}
 function viewCheckout(){
   const t=T[lang];
   if(!cart||!item(cart.id)){go('#/cart');return}
@@ -268,15 +280,15 @@ function viewCheckout(){
   <div class="crumb"><a href="#/cart">${t.cart}</a><span>/</span><span>${t.order}</span></div>
   <div class="panel">
     <div class="line"><img src="${p.img||''}" alt=""><div class="grow"><div class="nm">${p[lang==='ar'?'ar':'en']}</div><div class="pr">${money(p.price)} × ${cart.q}</div></div></div>
-    <div class="sum"><span>${t.subtotal}</span><span>${money(sub)}</span></div>
-    <div class="sum"><span>${t.ship}${g?' · '+g[lang]:''}</span><span>${g?money(ship):'—'}</span></div>
-    <div class="sum total"><span>${t.total}</span><b>${g?money(sub+ship):money(sub)}</b></div>
+    <div class="sum"><span>${t.subtotal}</span><span id="coSub">${money(sub)}</span></div>
+    <div class="sum"><span id="coGovLbl">${t.ship}${g?' · '+g[lang]:''}</span><span id="coShip">${g?money(ship):'—'}</span></div>
+    <div class="sum total"><span>${t.total}</span><b id="coTotal">${g?money(sub+ship):money(sub)}</b></div>
   </div>
   <div class="panel">
     <div class="row2"><div><label for="fName">${t.name}</label><input id="fName" autocomplete="name"></div>
       <div><label for="fMob">${t.mob}</label><input id="fMob" type="tel" inputmode="tel" dir="ltr" autocomplete="tel"></div></div>
     <label for="fGov">${t.gov}</label>
-    <select id="fGov" onchange="setGov(this.value)"><option value="">${t.pickGov}</option>
+    <select id="fGov" onchange="setGov(this.value,false)"><option value="">${t.pickGov}</option>
       ${D.govs.map(x=>`<option value="${x.en}" ${x.en===gov?'selected':''}>${x[lang]} — ${money(x.ship)}</option>`).join('')}</select>
     <label for="fAddr">${t.addr}</label><textarea id="fAddr" placeholder="${t.addrPh}"></textarea>
     <label for="fNotes">${t.notes}</label><input id="fNotes">
