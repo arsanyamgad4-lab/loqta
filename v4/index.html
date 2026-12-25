@@ -201,6 +201,8 @@ h2.pt{font-size:22px;margin:16px 0 4px;padding:0 16px}
 .galtile{background:#f6f6f6}
 .galtile img{object-fit:contain;padding:10px;mix-blend-mode:multiply}
 .promo .shot img,.hero .shot img,.offer .shot img{object-fit:contain;padding:12px;mix-blend-mode:multiply}
+.hero .shot{aspect-ratio:16/10}
+.hero .shot img{object-fit:cover;padding:0;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -275,7 +277,7 @@ function cardHTML(p){
  return `<article class="card" onclick="go('#/p/${p.id}')"><div class="tile"><img src="${p.img||''}" alt="${nm(p)}" loading="lazy"></div><h3>${nm(p)}</h3><div class="cat">${c[lang]}</div><div class="pr">${money(p.price)}</div></article>`;
 }
 function viewHome(){
- const f=D.items.slice(0,8), hero=D.items.find(x=>x.id==='t-13316')||D.items[0], of=D.items.find(x=>x.id==='t-19157')||D.items[1];
+ const f=D.items.slice(0,8), hero=D.items.find(x=>x.id==='t-17632')||D.items[0], of=D.items.find(x=>x.id==='t-19157')||D.items[1];
  $('app').innerHTML=`
  <section class="hero">
    <div class="hin"><h1>${t().heroT}</h1><p>${t().heroP}</p>
@@ -285,9 +287,9 @@ function viewHome(){
  </section>
  ${strip()}
  <div class="promos">
-   <a class="promo p1" href="#/c/k"><div class="pin"><div class="eb">${CATS[0][lang]}</div><h3>${L('أجهزة المطبخ اللي بتخلّص الشغل','Kitchen machines that do the work')}</h3><p>${L('خلاطات وعصّارات وماكينات، كلها بأسعار واضحة.','Blenders, juicers and machines, all at clear prices.')}</p><span class="btn w">${L('اتفرج','Browse')}</span></div><div class="shot"><img src="${item('t-19647').img}" alt=""></div></a>
+   <a class="promo p1" href="#/c/k"><div class="pin"><div class="eb">${CATS[0][lang]}</div><h3>${L('أجهزة المطبخ اللي بتخلّص الشغل','Kitchen machines that do the work')}</h3><p>${L('خلاطات وعصّارات وماكينات، كلها بأسعار واضحة.','Blenders, juicers and machines, all at clear prices.')}</p><span class="btn w">${L('اتفرج','Browse')}</span></div><div class="shot"><img src="${item('t-11951').img}" alt=""></div></a>
    <a class="promo p2" href="#/c/o"><div class="pin"><div class="eb">${CATS[1][lang]}</div><h3>${L('تنظيم وتخزين للبيت','Organise and store')}</h3><p>${L('دولاب، مطبقية، وعلب حفظ عشان كل حاجة تلاقيها.','Cabinet, dish rack and containers so everything has a place.')}</p><span class="btn w">${L('اتفرج','Browse')}</span></div><div class="shot"><img src="${item('t-18219').img}" alt=""></div></a>
-   <a class="promo p3" href="#/p/t-13577"><div class="pin"><div class="eb">${L('الأكثر طلباً','Most wanted')}</div><h3>${L('خلاط ومطحنة ٥٠٠٠ وات','5000 W blender and grinder')}</h3><p>${L('جهاز واحد لخلط المشروبات وطحن التوابل.','One machine for drinks and spices.')}</p><span class="btn w">${L('شوفه','See it')}</span></div><div class="shot"><img src="${item('t-13577').img}" alt=""></div></a>
+   <a class="promo p3" href="#/p/t-13316"><div class="pin"><div class="eb">${L('الأكثر طلباً','Most wanted')}</div><h3>${L('مفرمة لحوم كهربائية','Electric meat grinder')}</h3><p>${L('استانليس ٥ لتر، بتخلّص اللحمة في ثواني.','5 L stainless, minces in seconds.')}</p><span class="btn w">${L('شوفه','See it')}</span></div><div class="shot"><img src="${item('t-13316').img}" alt=""></div></a>
  </div>
  <section class="band"><h2>${t().featured}</h2><div class="uline"></div><div class="grid">${f.map(cardHTML).join('')}</div><div class="more"><a class="btn" href="#/shop">${t().viewAll}</a></div></section>
  <section class="offer"><div class="oin"><div class="eb">${t().ofEb}</div><h3>${nm(of)}</h3><p>${ds(of)}</p><div class="big">${money(of.price)}</div><a class="btn" href="#/p/${of.id}">${t().ofB}</a></div><div class="shot"><img src="${of.img||''}" alt=""></div></section>
