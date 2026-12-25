@@ -130,7 +130,7 @@ function setLang(l){
  $('retList').innerHTML=t.ret.map(x=>'<li>'+x+'</li>').join('');
  $('fAddr').placeholder=t.addrPh; $('send').textContent=t.sendOrder; $('waBtn').textContent=t.okWa; $('cancel').textContent=t.cancel;
  $('lQty').textContent=t.qty;$('lGov').textContent=t.gov;$('lName').textContent=t.name;$('lMob').textContent=t.mob;$('lAddr').textContent=t.addr;$('lNotes').textContent=t.notes;$('tLab').textContent=t.total;
- render(); fillGov(); if(cur) openOv(cur,true);
+ render(); fillGov(); fillShip(); if(cur) openOv(cur,true);
 }
 function render(){
  $('grid').innerHTML=D.items.map(p=>{
@@ -139,6 +139,10 @@ function render(){
   const img=p.img?`<div class="ph"><img src="${p.img}" alt="" loading="lazy"></div>`:`<div class="ph">${T[lang].noimg}</div>`;
   return `<article class="card">${img}<div class="body"><h4 class="name">${p[lang==='ar'?'ar':'en']}</h4><p class="desc">${p[lang==='ar'?'dar':'den']}</p><div class="meta"><span class="price">${money(p.price)}</span><span class="stock">${st}</span></div><button class="btn" ${p.stock==='out'?'disabled':''} onclick="openOv('${p.id}')">${T[lang].order}</button></div></article>`;
  }).join('');
+}
+function fillShip(){
+ const tb=$('shipBody'); if(!tb)return;
+ tb.innerHTML=D.govs.map(g=>`<tr><td>${g[lang]}</td><td>${money(g.ship)}</td></tr>`).join('');
 }
 function fillGov(){
  const s=$('fGov'); const keep=s.value;
