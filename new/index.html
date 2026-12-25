@@ -186,7 +186,7 @@ async function submitOrder(){
   try{
     const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
       name:f.name,phone:f.mob,governorate:f.gov.en,address:f.addr,notes:f.notes,
-      product_id:p.id,product_name:p[lang==='ar'?'ar':'en'],qty:f.qty,unit_price:p.price,shipping:f.gov.ship
+      product_id:p.id,qty:f.qty
     })});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.ok)throw new Error('rejected');
