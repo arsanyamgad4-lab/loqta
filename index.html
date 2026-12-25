@@ -9,7 +9,7 @@
 <link rel="manifest" href="/loqta/manifest.webmanifest">
 <meta name="theme-color" content="#0b2239">
 <meta name="apple-mobile-web-app-title" content="لقطة">
-<title>لقطة | Loqta</title>
+<title>لقطة | أدوات المطبخ والتنظيم</title>
 <meta name="description" content="لقطة: أدوات المطبخ والتنظيم والتخزين. توصيل لكل محافظات مصر، والدفع عند الاستلام.">
 <meta name="theme-color" content="#0b2239">
 <style>:root{--blue:#0084d6;--navy:#0b2239;--ink:#222;--grey:#777;--line:#e2e2e2;--band:#f5f7f9;--cur:"Lato","Segoe UI",Tahoma,system-ui,sans-serif}
@@ -28,11 +28,11 @@ h1,h2,h3,h4,h5{margin:0;line-height:1.25;font-weight:700}
 .brand .mk{display:block;width:30px;height:30px;flex:0 0 30px}
 .brand .mk svg{display:block;width:30px;height:30px}
 .brand .wm{display:block}
-.brand .wm svg{display:block;height:21px;width:auto}
+.brand .wm svg{display:block;height:21px;width:68px}
 .brand .lat{display:none;font-size:8px;letter-spacing:2.2px;color:var(--grey);margin-top:2px}
 html[lang="en"] .brand .lat{display:block}
 .foot .fbrand{margin:0 0 18px;display:inline-flex}
-.foot .fbrand .wm svg{height:19px}
+.foot .fbrand .wm svg{height:19px;width:61px}
 .foot .fbrand .mk{width:26px;height:26px;flex:0 0 26px}
 .foot .fbrand .mk svg{width:26px;height:26px}
 .hd .sp{flex:1}
@@ -448,7 +448,7 @@ function route(){
 }
 function drawer(open){const d=$('drawer');if(d)d.classList.toggle('open',open)}
 window.addEventListener('hashchange',route);
-route();paintHd();
+route();paintHd();document.title=lang==='ar'?'لقطة | أدوات المطبخ والتنظيم':'Loqta | Kitchen and Home';
 </script>
 </body>
 </html>
