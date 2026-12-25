@@ -190,6 +190,11 @@ h2.pt{font-size:22px;margin:16px 0 4px;padding:0 16px}
 .offer .shot img{width:100%;height:100%;object-fit:contain;padding:8px}
 .offer .btn{max-width:none}
 .shopbar .chips{margin:0 -16px;padding:4px 16px 2px}
+/* fit fixes: his photos are white-background JPEGs, show them whole */
+.hero .shot img,.offer .shot img,.promo .shot img{object-fit:contain;padding:10px}
+.promo{grid-template-columns:1fr 42%}
+.galtile{background:#fff;border:1px solid #f0f0f0}
+.galtile img{object-fit:contain;padding:6px}
 </style>
 </head>
 <body>
@@ -250,7 +255,7 @@ const ds=p=>p[lang==='ar'?'dar':'den'];
 const saveCart=()=>localStorage.setItem('loqta-cart',JSON.stringify(cart));
 const cartQty=()=>cart&&cart.q?cart.q:0;
 function cartSum(){if(!cart||!item(cart.id))return 0;const g=govOf(gov);return item(cart.id).price*cart.q+(g?g.ship:0)}
-function paintHd(){const el=$('hdTotal');if(el)el.textContent=money(cartSum());const c=$('hdCnt');if(c)c.textContent=cartQty();const n=$('drawerTotal');if(n)n.textContent=cartQty()+' · '+money(cartSum())}
+function paintHd(){const el=$('hdTotal');if(el)el.textContent=money(cartSum());const c=$('hdCnt');if(c){c.textContent=cartQty();c.style.display=cartQty()?'':'none'}const n=$('drawerTotal');if(n)n.textContent=cartQty()+' · '+money(cartSum())}
 function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';$('lar').classList.toggle('on',l==='ar');$('len').classList.toggle('on',l==='en');route()}
 const go=h=>{location.hash=h};
 const I={cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>',truck:'<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>',cash:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v6M18 9v6"/></svg>',back:'<svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10h-3"/><path d="M8 5 4 9l4 4"/></svg>',check:'<svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',zoom:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>'};
@@ -264,7 +269,7 @@ function cardHTML(p){
  return `<article class="card" onclick="go('#/p/${p.id}')"><div class="tile"><img src="${p.img||''}" alt="${nm(p)}" loading="lazy"></div><h3>${nm(p)}</h3><div class="cat">${c[lang]}</div><div class="pr">${money(p.price)}</div></article>`;
 }
 function viewHome(){
- const f=D.items.slice(0,8), hero=D.items.find(x=>x.id==='t-13577')||D.items[0], of=D.items.find(x=>x.id==='t-19157')||D.items[1];
+ const f=D.items.slice(0,8), hero=D.items.find(x=>x.id==='t-13316')||D.items[0], of=D.items.find(x=>x.id==='t-19157')||D.items[1];
  $('app').innerHTML=`
  <section class="hero">
    <div class="hin"><h1>${t().heroT}</h1><p>${t().heroP}</p>
